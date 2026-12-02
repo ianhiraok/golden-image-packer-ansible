@@ -41,7 +41,7 @@ build {
     playbook_file = "../ansible/hardening.yml"
     user          = "root"
     extra_arguments = [
-      "--extra-vars", "ansible_host=default ansible_connection=docker"
+      "--extra-vars", "ansible_host=${build.ID} ansible_connection=docker ansible_remote_tmp=/tmp/.ansible/tmp"
     ]
   }
 

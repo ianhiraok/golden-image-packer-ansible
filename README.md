@@ -2,7 +2,7 @@
 
 Pipeline automatizada de **Infraestrutura Imutável** para criação, endurecimento (*hardening*) e publicação contínua de imagens base padronizadas (*Golden Images*), eliminando configurações manuais em servidores e containers.
 
-![Build Status](https://github.com/<seu-usuario-github>/golden-image-packer-ansible/actions/workflows/build-image.yml/badge.svg)
+![Build Status](https://github.com/ianhiraok/golden-image-packer-ansible/actions/workflows/build-image.yml/badge.svg)
 
 ---
 

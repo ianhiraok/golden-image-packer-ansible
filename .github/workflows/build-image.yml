@@ -38,7 +38,17 @@ jobs:
         working-directory: ./packer
         run: |
           packer build -var "image_name=ghcr.io/${{ github.repository_owner }}/golden-ubuntu-hardened" -var "image_tag=${{ github.run_number }}" .
-
+      
+      - name: Validar Golden Image (Smoke Test)
+        run: |
+          docker run --rm ghcr.io/${{ github.repository_owner }}/golden-ubuntu-hardened:${{ github.run_number }} /bin/bash -c "
+            echo '--- Verificando usuario padrao ---' &&
+            id &&
+            echo '--- Verificando pacotes instalados ---' &&
+            which htop curl fail2ban-client ufw &&
+            echo '--- Verificando banner de seguranca ---' &&
+            cat /etc/issue.net
+          "    
       - name: Login no GitHub Container Registry (GHCR)
         if: github.event_name == 'push'
         uses: docker/login-action@v3

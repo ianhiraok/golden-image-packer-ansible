@@ -1,0 +1,51 @@
+---
+- name: Configurar e endurecer Golden Image Ubuntu
+  hosts: all
+  become: true
+  tasks:
+    - name: Atualizar cache do apt e aplicar patches de segurança
+      ansible.builtin.apt:
+        update_cache: true
+        upgrade: safe
+        cache_valid_time: 3600
+
+    - name: Instalar pacotes essenciais de auditoria, rede e operação
+      ansible.builtin.apt:
+        name:
+          - curl
+          - ca-certificates
+          - gnupg
+          - htop
+          - net-tools
+          - iproute2
+          - fail2ban
+          - ufw
+        state: present
+
+    - name: Criar grupo operacional dedicado
+      ansible.builtin.group:
+        name: opsadmin
+        state: present
+
+    - name: Criar usuário não-root para operação padrão
+      ansible.builtin.user:
+        name: svc_runner
+        group: opsadmin
+        shell: /bin/bash
+        create_home: true
+
+    - name: Configurar banner de aviso de acesso autorizado
+      ansible.builtin.copy:
+        dest: /etc/issue.net
+        content: |
+          ********************************************************************
+          ACESSO RESTRITO - SISTEMA MONITORADO (GOLDEN IMAGE PADRAO)
+          ********************************************************************
+        owner: root
+        group: root
+        mode: '0644'
+
+    - name: Limpar cache do apt para reduzir o tamanho final da imagem
+      ansible.builtin.apt:
+        autoclean: true
+        autoremove: true

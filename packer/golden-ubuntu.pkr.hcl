@@ -30,11 +30,13 @@ build {
   sources = ["source.docker.ubuntu_base"]
 
   provisioner "shell" {
+    environment_vars = [
+      "DEBIAN_FRONTEND=noninteractive"
+    ]
     inline = [
       "apt-get update && apt-get install -y python3 sudo"
     ]
   }
-
   provisioner "ansible" {
     playbook_file = "../ansible/hardening.yml"
     user          = "root"

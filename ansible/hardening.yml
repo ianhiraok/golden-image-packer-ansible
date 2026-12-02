@@ -2,6 +2,8 @@
 - name: Configurar e endurecer Golden Image Ubuntu
   hosts: all
   become: true
+  environment:
+    DEBIAN_FRONTEND: noninteractive
   tasks:
     - name: Atualizar cache do apt e aplicar patches de segurança
       ansible.builtin.apt:
